@@ -402,8 +402,8 @@ code, pre {
 
 .pub-filter-btn {
   font-family: inherit;
-  font-size: 0.8rem;
-  padding: 0.4rem 0.8rem;
+  font-size: 0.92rem;
+  padding: 0.5rem 1rem;
   cursor: pointer;
   transition: opacity 0.15s, box-shadow 0.15s;
 }
@@ -594,15 +594,15 @@ code, pre {
 .pub-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.5rem;
   margin-top: 0.15rem;
 }
 
 .pub-tag {
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 600;
   line-height: 1;
-  padding: 0.28rem 0.6rem;
+  padding: 0.36rem 0.75rem;
   border-radius: 999px;
   border: 1px solid transparent;
   white-space: nowrap;
