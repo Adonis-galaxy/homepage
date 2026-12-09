@@ -15,6 +15,43 @@
   --highlight-border: #fde047;
   --shadow: rgba(0, 0, 0, 0.1);
   --shadow-lg: rgba(0, 0, 0, 0.15);
+  --on-primary: #ffffff;
+  --badge-bg: #1d4ed8;
+  --nav-bg: rgba(255, 255, 255, 0.95);
+  --focus-bg: #eff6ff;
+  --warm-bg: #fffbeb;
+  --warm-border: #fde68a;
+  --warm-border-hover: #f59e0b;
+  --notice: #dc2626;
+  --counter-bg: #f1f5f9;
+  --thumb-bg: #ffffff;
+  color-scheme: light;
+}
+
+/* Dark theme: set on <html data-theme="dark"> (follows the system unless the visitor toggles) */
+[data-theme="dark"] {
+  --primary: #60a5fa;
+  --primary-dark: #93c5fd;
+  --secondary: #94a3b8;
+  --bg: #0b1220;
+  --bg-light: #111a2e;
+  --bg-dark: #050a16;
+  --text: #e2e8f0;
+  --text-light: #94a3b8;
+  --border: #23314a;
+  --shadow: rgba(0, 0, 0, 0.45);
+  --shadow-lg: rgba(0, 0, 0, 0.6);
+  --on-primary: #0b1220;
+  --badge-bg: #1d4ed8;
+  --nav-bg: rgba(11, 18, 32, 0.9);
+  --focus-bg: rgba(96, 165, 250, 0.1);
+  --warm-bg: rgba(245, 158, 11, 0.14);
+  --warm-border: rgba(245, 158, 11, 0.5);
+  --warm-border-hover: #f59e0b;
+  --notice: #f87171;
+  --counter-bg: #0b1220;
+  --thumb-bg: #111a2e;
+  color-scheme: dark;
 }
 
 * {
@@ -46,7 +83,7 @@ code, pre {
 .main-nav {
   position: sticky;
   top: 0;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--nav-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   z-index: 1000;
@@ -70,8 +107,39 @@ code, pre {
 
 .nav-links {
   display: flex;
+  align-items: center;
   list-style: none;
   gap: 2rem;
+}
+
+/* Light / dark toggle */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-light);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.theme-toggle:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.theme-toggle .icon-sun,
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
 }
 
 .nav-link {
@@ -146,7 +214,7 @@ code, pre {
 .hero-job-notice {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #dc2626;
+  color: var(--notice);
   margin: -1rem 0 2rem;
   line-height: 1.5;
 }
@@ -168,7 +236,7 @@ code, pre {
 .focus-box {
   margin-top: 1.25rem;
   padding: 0.9rem 1.15rem;
-  background: #eff6ff;
+  background: var(--focus-bg);
   border-left: 4px solid var(--primary);
   border-radius: 0 10px 10px 0;
 }
@@ -228,7 +296,7 @@ code, pre {
 
 .link-btn:hover {
   background: var(--primary);
-  color: white;
+  color: var(--on-primary);
   border-color: var(--primary);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px var(--shadow);
@@ -419,8 +487,8 @@ code, pre {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text);
-  background: #fffbeb;
-  border: 1px solid #fde68a;
+  background: var(--warm-bg);
+  border: 1px solid var(--warm-border);
   border-radius: 999px;
   padding: 0.3rem 0.9rem;
   margin-bottom: 0.4rem;
@@ -477,7 +545,7 @@ code, pre {
 
 .filter-all.active {
   background: var(--text);
-  color: #fff;
+  color: var(--bg);
   border-color: var(--text);
   box-shadow: none;
 }
@@ -521,12 +589,12 @@ code, pre {
 }
 
 .publication-card.highlight {
-  background: #fffbeb;
-  border-color: #fde68a;
+  background: var(--warm-bg);
+  border-color: var(--warm-border);
 }
 
 .publication-card.highlight:hover {
-  border-color: #f59e0b;
+  border-color: var(--warm-border-hover);
 }
 
 .pub-image {
@@ -535,7 +603,7 @@ code, pre {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
+  background: var(--thumb-bg);
   border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
@@ -545,6 +613,13 @@ code, pre {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+/* <picture> picks the light or dark thumbnail (only one is downloaded) */
+.pub-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .pub-content {
@@ -616,7 +691,7 @@ code, pre {
   line-height: 1.35;
   letter-spacing: 0.01em;
   color: #ffffff;
-  background: var(--primary-dark);
+  background: var(--badge-bg);
   padding: 0.12rem 0.5rem;
   border-radius: 4px;
   margin-right: 0.15rem;
@@ -655,6 +730,13 @@ code, pre {
 .tag-world      { background: #ffedd5; color: #c2410c; border-color: #fdba74; }
 .tag-robotics   { background: #ccfbf1; color: #0f766e; border-color: #5eead4; }
 .tag-touch      { background: #fce7f3; color: #be185d; border-color: #f9a8d4; }
+
+[data-theme="dark"] .tag-vlms     { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border-color: rgba(59, 130, 246, 0.45); }
+[data-theme="dark"] .tag-vision   { background: rgba(132, 204, 22, 0.14); color: #bef264; border-color: rgba(132, 204, 22, 0.42); }
+[data-theme="dark"] .tag-agents   { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; border-color: rgba(139, 92, 246, 0.5); }
+[data-theme="dark"] .tag-world    { background: rgba(249, 115, 22, 0.15); color: #fdba74; border-color: rgba(249, 115, 22, 0.45); }
+[data-theme="dark"] .tag-robotics { background: rgba(20, 184, 166, 0.15); color: #5eead4; border-color: rgba(20, 184, 166, 0.45); }
+[data-theme="dark"] .tag-touch    { background: rgba(236, 72, 153, 0.15); color: #f9a8d4; border-color: rgba(236, 72, 153, 0.45); }
 
 /* Others Section */
 /* Blog Section */
@@ -847,7 +929,7 @@ code, pre {
 
 /* Visitor counter - own section with light bg so widget shows */
 .visitor-counter-wrap {
-  background: #f1f5f9;
+  background: var(--counter-bg);
   padding: 2rem 0 3rem;
   border-top: 1px solid var(--border);
 }

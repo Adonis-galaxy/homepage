@@ -9,6 +9,18 @@
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
+  <!-- Theme: set before first paint (saved choice, else the system setting) -->
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
   <!-- Custom styles -->
   <link href="css/style.css" rel="stylesheet">
 </head>
@@ -21,6 +33,12 @@
         <li><a href="#home" class="nav-link active">Home</a></li>
         <li><a href="#research" class="nav-link">Research</a></li>
         <li><a href="#others" class="nav-link">Others</a></li>
+        <li>
+          <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+        </li>
       </ul>
     </div>
   </nav>
@@ -222,7 +240,10 @@
 
         <div class="publication-card highlight">
           <div class="pub-image">
-            <img src="research/thumb/RoboCodeVerse.jpg?v=3" alt="RoboCodeVerse">
+            <picture>
+              <source srcset="research/thumb/dark/RoboCodeVerse.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/RoboCodeVerse.jpg?v=3" alt="RoboCodeVerse" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://adonis-galaxy.github.io/RoboCodeVerse/">RoboCodeVerse: Scaling 3D Coding to Robot Manipulation with Simulation-Verified Articulated Objects</a></h5>
@@ -234,7 +255,10 @@
 
         <div class="publication-card highlight">
           <div class="pub-image">
-            <img src="research/thumb/Ego2Wrist.jpg?v=3" alt="Ego2Wrist">
+            <picture>
+              <source srcset="research/thumb/dark/Ego2Wrist.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/Ego2Wrist.jpg?v=3" alt="Ego2Wrist" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://adonis-galaxy.github.io/Ego2Wrist/">Ego2Wrist: Bootstrapping Wrist-View Synthesis from Egocentric Video</a></h5>
@@ -246,7 +270,10 @@
 
         <div class="publication-card highlight">
           <div class="pub-image">
-            <img src="research/thumb/TouchBench.jpg?v=2" alt="TouchBench">
+            <picture>
+              <source srcset="research/thumb/dark/TouchBench.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/TouchBench.jpg?v=2" alt="TouchBench" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2611.26883">TouchBench: Can Vision-Language Models Feel Invisible Physical Properties?</a></h5>
@@ -258,7 +285,10 @@
 
         <div class="publication-card highlight">
           <div class="pub-image">
-            <img src="research/thumb/TouchTwin.jpg?v=2" alt="TouchTwin">
+            <picture>
+              <source srcset="research/thumb/dark/TouchTwin.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/TouchTwin.jpg?v=2" alt="TouchTwin" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://touchtwin.github.io/">TouchTwin: Scaling Human Touch Data via Real-to-Sim-to-Real</a></h5>
@@ -270,7 +300,10 @@
 
         <div class="publication-card highlight">
           <div class="pub-image">
-            <img src="research/thumb/DTWM.jpg?v=3" alt="DTWM">
+            <picture>
+              <source srcset="research/thumb/dark/DTWM.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/DTWM.jpg?v=3" alt="DTWM" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://adonis-galaxy.github.io/dtwm-project-page/">Dexterous Tactile World Model</a></h5>
@@ -282,7 +315,10 @@
 
         <div class="publication-card highlight">
           <div class="pub-image">
-            <img src="research/thumb/3DCodeVerse.jpg?v=2" alt="3DCodeVerse">
+            <picture>
+              <source srcset="research/thumb/dark/3DCodeVerse.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/3DCodeVerse.jpg?v=2" alt="3DCodeVerse" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://3dcodeverse.com/">3DCodeVerse: Exploring 3D Worlds as Code</a></h5>
@@ -294,7 +330,10 @@
 
         <div class="publication-card highlight">
           <div class="pub-image">
-            <img src="research/thumb/SciAgentArena.jpg?v=3" alt="SciAgentArena">
+            <picture>
+              <source srcset="research/thumb/dark/SciAgentArena.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/SciAgentArena.jpg?v=3" alt="SciAgentArena" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://sciagentarena.github.io/">SciAgentArena: Benchmarking AI Agents for Addressing Scientific Challenges Across Scales</a></h5>
@@ -306,7 +345,10 @@
 
         <div class="publication-card highlight">
           <div class="pub-image">
-            <img src="research/thumb/Iris.jpg?v=3" alt="Iris">
+            <picture>
+              <source srcset="research/thumb/dark/Iris.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/Iris.jpg?v=3" alt="Iris" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://adonis-galaxy.github.io/Iris-website/">Iris: Integrating Language into Diffusion-based Monocular Depth Estimation</a></h5>
@@ -318,7 +360,10 @@
 
         <div class="publication-card highlight">
           <div class="pub-image">
-            <img src="research/thumb/RuleSmith.jpg?v=2" alt="RuleSmith">
+            <picture>
+              <source srcset="research/thumb/dark/RuleSmith.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/RuleSmith.jpg?v=2" alt="RuleSmith" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://adonis-galaxy.github.io/RuleSmith-website/">RuleSmith: Multi-Agent LLMs for Automated Game Balancing</a></h5>
@@ -330,7 +375,10 @@
 
         <div class="publication-card highlight">
           <div class="pub-image">
-            <img src="research/thumb/BusemannFormer.jpg?v=2" alt="BusemannFormer">
+            <picture>
+              <source srcset="research/thumb/dark/BusemannFormer.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/BusemannFormer.jpg?v=2" alt="BusemannFormer" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://lionelyao.github.io/Busemannformer/">BusemannFormer: Horospherical Self-Attention for Hyperbolic Graph Transformers</a></h5>
@@ -341,7 +389,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/DecoupledVLA.jpg?v=3" alt="Decoupled Embodiment Model">
+            <picture>
+              <source srcset="research/thumb/dark/DecoupledVLA.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/DecoupledVLA.jpg?v=3" alt="Decoupled Embodiment Model" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2609.18374">Decoupling Vision, Language, and Action for Efficient Multi-Task Robot Policies</a></h5>
@@ -353,7 +404,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/CCPO.jpg?v=2" alt="CCPO">
+            <picture>
+              <source srcset="research/thumb/dark/CCPO.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/CCPO.jpg?v=2" alt="CCPO" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://agent-ccpo.github.io/">Contextual Credit Policy Optimization</a></h5>
@@ -365,7 +419,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/SonicAMG.jpg?v=2" alt="Sonic-AMG">
+            <picture>
+              <source srcset="research/thumb/dark/SonicAMG.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/SonicAMG.jpg?v=2" alt="Sonic-AMG" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://jingchengni.com/sonic-amg/">Sonic-AMG: Streaming Human Motion Generation from Spatial Audio</a></h5>
@@ -376,7 +433,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/TouchScale.jpg?v=3" alt="TouchScale">
+            <picture>
+              <source srcset="research/thumb/dark/TouchScale.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/TouchScale.jpg?v=3" alt="TouchScale" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://touch-scale.github.io/">TouchScale: 500 Hours of Human Vision and Touch for Visual&ndash;Tactile Learning</a></h5>
@@ -388,7 +448,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/4DP-QA.jpg?v=3" alt="4DP-QA">
+            <picture>
+              <source srcset="research/thumb/dark/4DP-QA.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/4DP-QA.jpg?v=3" alt="4DP-QA" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2606.11568">4DP-QA: Scalable QA for 4D Perception in Vision Language Models</a></h5>
@@ -400,7 +463,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/UniTac.jpg?v=3" alt="UniTac">
+            <picture>
+              <source srcset="research/thumb/dark/UniTac.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/UniTac.jpg?v=3" alt="UniTac" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2606.31451">UniTac: A Unified Multimodal Model for Cross-Sensor Understanding and Generation</a></h5>
@@ -412,7 +478,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/CrashTwin.jpg?v=3" alt="CrashTwin">
+            <picture>
+              <source srcset="research/thumb/dark/CrashTwin.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/CrashTwin.jpg?v=3" alt="CrashTwin" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2606.28757">A Physics-Grounded Benchmark for Multi-Agent Dynamics in World Models</a></h5>
@@ -424,7 +493,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/OpenLongTail.jpg?v=2" alt="OpenLongTail">
+            <picture>
+              <source srcset="research/thumb/dark/OpenLongTail.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/OpenLongTail.jpg?v=2" alt="OpenLongTail" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2607.09655">OpenLongtail: Generative Scaling of Long-Tail Driving Data</a></h5>
@@ -436,7 +508,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/AFP.jpg?v=2" alt="AFP">
+            <picture>
+              <source srcset="research/thumb/dark/AFP.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/AFP.jpg?v=2" alt="AFP" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2607.10655">Artificial Foveated Perception for Mitigating Shortcut Learning in Robotic Foundation Models</a></h5>
@@ -452,7 +527,10 @@
 
         <div class="publication-card highlight">
           <div class="pub-image">
-            <img src="research/thumb/Coffee.jpg?v=2" alt="Coffee">
+            <picture>
+              <source srcset="research/thumb/dark/Coffee.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/Coffee.jpg?v=2" alt="Coffee" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2511.14113">Coffee: Controllable Diffusion Fine-tuning</a></h5>
@@ -464,7 +542,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/ETA.jpg?v=2" alt="ETA">
+            <picture>
+              <source srcset="research/thumb/dark/ETA.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/ETA.jpg?v=2" alt="ETA" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2508.05989">ETA: Energy-based Test-time Adaptation for Depth Completion</a></h5>
@@ -476,7 +557,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/ProtoDepth.jpg?v=3" alt="ProtoDepth">
+            <picture>
+              <source srcset="research/thumb/dark/ProtoDepth.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/ProtoDepth.jpg?v=3" alt="ProtoDepth" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2503.12745">ProtoDepth: Unsupervised Continual Depth Completion with Prototypes</a></h5>
@@ -488,7 +572,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/HOMER.jpg?v=2" alt="HOMER">
+            <picture>
+              <source srcset="research/thumb/dark/HOMER.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/HOMER.jpg?v=2" alt="HOMER" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2501.17636">HOMER: Homography-Based Efficient Multi-view 3D Object Removal</a></h5>
@@ -505,7 +592,10 @@
 
         <div class="publication-card highlight">
           <div class="pub-image">
-            <img src="research/thumb/RSA.jpg?v=3" alt="RSA">
+            <picture>
+              <source srcset="research/thumb/dark/RSA.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/RSA.jpg?v=3" alt="RSA" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="http://arxiv.org/abs/2410.02924">RSA: Resolving Scale Ambiguities in Monocular Depth Estimators through Language Descriptions</a></h5>
@@ -517,7 +607,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/NeuroBind.jpg?v=2" alt="NeuroBind">
+            <picture>
+              <source srcset="research/thumb/dark/NeuroBind.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/NeuroBind.jpg?v=2" alt="NeuroBind" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2407.14020">NeuroBind: Towards Unified Multimodal Representations for Neural Signals</a></h5>
@@ -534,7 +627,10 @@
 
         <div class="publication-card highlight">
           <div class="pub-image">
-            <img src="research/thumb/WorDepth.jpg?v=2" alt="WorDepth">
+            <picture>
+              <source srcset="research/thumb/dark/WorDepth.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/WorDepth.jpg?v=2" alt="WorDepth" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2404.03635">WorDepth: Variational Language Prior for Monocular Depth Estimation</a></h5>
@@ -546,7 +642,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/UniTouch.jpg?v=3" alt="UniTouch">
+            <picture>
+              <source srcset="research/thumb/dark/UniTouch.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/UniTouch.jpg?v=3" alt="UniTouch" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2401.18084">Binding Touch to Everything: Learning Unified Multimodal Tactile Representations</a></h5>
@@ -563,7 +662,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/PointCLIPv2.jpg?v=2" alt="PointCLIPv2">
+            <picture>
+              <source srcset="research/thumb/dark/PointCLIPv2.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/PointCLIPv2.jpg?v=2" alt="PointCLIPv2" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2211.11682">PointCLIP V2: Prompting CLIP and GPT for Powerful 3D Open-world Learning</a></h5>
@@ -575,7 +677,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/iQuery.jpg?v=3" alt="iQuery">
+            <picture>
+              <source srcset="research/thumb/dark/iQuery.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/iQuery.jpg?v=3" alt="iQuery" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2212.03814">iQuery: Instruments as Queries for Audio-Visual Sound Separation</a></h5>
@@ -586,7 +691,10 @@
 
         <div class="publication-card highlight">
           <div class="pub-image">
-            <img src="research/thumb/depthclip.jpg?v=3" alt="DepthCLIP">
+            <picture>
+              <source srcset="research/thumb/dark/depthclip.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/depthclip.jpg?v=3" alt="DepthCLIP" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2207.01077">Can Language Understand Depth?</a></h5>
@@ -603,7 +711,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/dspoint.jpg?v=2" alt="DSPoint">
+            <picture>
+              <source srcset="research/thumb/dark/dspoint.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/dspoint.jpg?v=2" alt="DSPoint" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2111.10332">DSPoint: Dual-scale Point Cloud Recognition with High-frequency Fusion</a></h5>
@@ -615,7 +726,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/vtclip.jpg?v=3" alt="VT-CLIP">
+            <picture>
+              <source srcset="research/thumb/dark/vtclip.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/vtclip.jpg?v=3" alt="VT-CLIP" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="https://arxiv.org/abs/2112.02399">VT-CLIP: Enhancing Vision-Language Models with Visual-guided Texts</a></h5>
@@ -627,7 +741,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/AIFinal.jpg?v=2" alt="Twitter Emotion">
+            <picture>
+              <source srcset="research/thumb/dark/AIFinal.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/AIFinal.jpg?v=2" alt="Twitter Emotion" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="research/AI_CS181_project.pdf">Twitter Emotion Classification</a></h5>
@@ -638,7 +755,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/MLFinal.jpg?v=2" alt="Generalized DUQ">
+            <picture>
+              <source srcset="research/thumb/dark/MLFinal.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/MLFinal.jpg?v=2" alt="Generalized DUQ" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="research/ML_CS282_project.pdf">Generalized DUQ: Generalized Deterministic Uncertainty Quantification</a></h5>
@@ -654,7 +774,10 @@
 
         <div class="publication-card">
           <div class="pub-image">
-            <img src="research/thumb/DLFinal.jpg?v=2" alt="Noisy Labels">
+            <picture>
+              <source srcset="research/thumb/dark/DLFinal.jpg?v=1" media="(prefers-color-scheme: dark)">
+              <img src="research/thumb/DLFinal.jpg?v=2" alt="Noisy Labels" loading="lazy">
+            </picture>
           </div>
           <div class="pub-content">
             <h5 class="pub-title"><a href="research/DL_CS280_project.pdf">Seek Common while Shelving Differences: A New Way for dealing with Noisy Labels</a></h5>
@@ -779,6 +902,39 @@
     });
   </script>
   <script>
+    // Light / dark toggle. Follows the system by default; a click overrides it,
+    // and choosing the same theme as the system (or the system changing) goes back to following it.
+    (function () {
+      const root = document.documentElement;
+      const btn = document.querySelector('.theme-toggle');
+      if (!btn || !window.matchMedia) return;
+      const mq = matchMedia('(prefers-color-scheme: dark)');
+      const sys = () => (mq.matches ? 'dark' : 'light');
+      const thumbs = document.querySelectorAll('.pub-image source');
+      const apply = t => {
+        root.setAttribute('data-theme', t);
+        // dark thumbnails follow the page theme (not only the system setting)
+        thumbs.forEach(src => { src.media = t === 'dark' ? 'all' : 'not all'; });
+        const label = t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+        btn.setAttribute('aria-label', label);
+        btn.title = label;
+      };
+      const store = t => {
+        try { t === sys() ? localStorage.removeItem('theme') : localStorage.setItem('theme', t); } catch (e) {}
+      };
+      apply(root.getAttribute('data-theme') || sys());
+      btn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        store(next);
+        apply(next);
+      });
+      const onSystem = () => {
+        try { localStorage.removeItem('theme'); } catch (e) {}
+        apply(sys());
+      };
+      mq.addEventListener ? mq.addEventListener('change', onSystem) : mq.addListener(onSystem);
+    })();
+
     // Publication filter: the topic tags double as filter buttons
     (function () {
       const bar = document.querySelector('.pub-filter');
