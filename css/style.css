@@ -329,11 +329,43 @@ code, pre {
   color: var(--text);
 }
 
+/* Shows the latest items; older ones are reached by scrolling inside the box */
 .news-list {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
+  max-height: 15rem;
+  overflow-y: auto;
+  padding-right: 0.9rem;
+}
+
+.news-list:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Always-visible slim scrollbar (macOS hides the default one until you scroll) */
+.news-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.news-list::-webkit-scrollbar-track {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.news-list::-webkit-scrollbar-thumb {
+  background: var(--text-light);
+  border-radius: 3px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .news-list {
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-light) var(--border);
+  }
 }
 
 .news-list li {
